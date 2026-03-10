@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://ct1ow55u4y70d"]
 
-[ext_resource type="Script" uid="uid://cqtc6p0dbm0o" path="res://main.gd" id="1_1bvp3"]
-[ext_resource type="PackedScene" uid="uid://cc74p84to1nuq" path="res://Player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cc74p84to1nuq" path="res://scenes/Player.tscn" id="1_ig7tw"]
 [ext_resource type="Texture2D" uid="uid://cskx761kl28fq" path="res://assets/background/FreeExample1.PNG" id="2_lquwl"]
-[ext_resource type="Script" uid="uid://daugn2ra1xvfo" path="res://spawner.gd" id="3_lquwl"]
-[ext_resource type="PackedScene" uid="uid://5msmkb71776" path="res://Obstacle.tscn" id="4_7mycd"]
+[ext_resource type="Script" uid="uid://cpsq6u42h02lp" path="res://scripts/Spawner.cs" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://5msmkb71776" path="res://scenes/Obstacle.tscn" id="4_7mycd"]
+[ext_resource type="Script" uid="uid://c8k5v1mjkf1s3" path="res://scenes/GameManager.cs" id="5_tbgi4"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_tbgi4"]
+a = Vector2(1688, -1)
 
 [node name="main" type="Node2D" unique_id=580769721]
-script = ExtResource("1_1bvp3")
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1584067053]
 
@@ -18,12 +20,22 @@ position = Vector2(809, 387)
 texture = ExtResource("2_lquwl")
 
 [node name="Player" parent="." unique_id=1678987773 instance=ExtResource("1_ig7tw")]
+up_direction = Vector2(0.001999996, 0.999998)
+script = null
 
 [node name="Spawner" type="Node2D" parent="." unique_id=1404823460]
-script = ExtResource("3_lquwl")
-obstacle_scene = ExtResource("4_7mycd")
+script = ExtResource("3_jyhfs")
 
 [node name="Obstacle" parent="Spawner" unique_id=556624984 instance=ExtResource("4_7mycd")]
+script = null
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=5725230]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1547283039]
+position = Vector2(-13, 794)
+shape = SubResource("SegmentShape2D_tbgi4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1753870498]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=399588006]
 
@@ -34,3 +46,6 @@ offset_bottom = 23.0
 [node name="LivesLabel" type="Label" parent="CanvasLayer" unique_id=1801147519]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="Node" type="Node" parent="." unique_id=1511508639]
+script = ExtResource("5_tbgi4")

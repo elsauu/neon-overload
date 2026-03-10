@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bqfdq8fifqr6w"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://csyu5j0ocjymi" path="res://Player.tscn" id="1_ig7tw"]
+[ext_resource type="Texture2D" uid="uid://cskx761kl28fq" path="res://assets/background/FreeExample1.PNG" id="2_lquwl"]
+[ext_resource type="Script" path="res://spawner.gd" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dkbovawnbcmyu" path="res://Obstacle.tscn" id="4_7mycd"]
+
+[node name="main" type="Node2D" unique_id=580769721]
+script = ExtResource("1_1bvp3")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1584067053]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1312755381]
+position = Vector2(809, 387)
+
+[node name="Background" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1275054388]
+texture = ExtResource("2_lquwl")
+
+[node name="Player" parent="." unique_id=1678987773 instance=ExtResource("1_ig7tw")]
+
+[node name="Spawner" type="Node2D" parent="." unique_id=1404823460]
+script = ExtResource("3_lquwl")
+obstacle_scene = ExtResource("4_7mycd")
+
+[node name="Obstacle" parent="Spawner" unique_id=556624984 instance=ExtResource("4_7mycd")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=399588006]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=913831364]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="LivesLabel" type="Label" parent="CanvasLayer" unique_id=1801147519]
+offset_right = 40.0
+offset_bottom = 23.0

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bwh0wjqn0slx6"]
+
+[ext_resource type="Script" path="res://game_over.gd" id="1_y26ei"]
+
+[node name="GameOver" type="Control" unique_id=53437159]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="." unique_id=1140485838]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "GAME OVER
+Press Enter to Restart"
+script = ExtResource("1_y26ei")

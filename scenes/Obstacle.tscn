@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://5msmkb71776"]
 
-[ext_resource type="Script" uid="uid://clkyary4f4lba" path="res://obstacle.gd" id="1_nfn2k"]
+[ext_resource type="Script" uid="uid://2tsb1fiothme" path="res://scripts/Obstacle.cs" id="1_qf6v3"]
 [ext_resource type="Texture2D" uid="uid://b0bp5rfp8n0cx" path="res://assets/obstacles/11.png" id="2_qaun2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0pemi"]
 size = Vector2(162, 31)
 
 [node name="Obstacle" type="Area2D" unique_id=556624984]
-script = ExtResource("1_nfn2k")
+script = ExtResource("1_qf6v3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=824540941]
 texture = ExtResource("2_qaun2")
